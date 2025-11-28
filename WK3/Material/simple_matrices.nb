@@ -1,0 +1,977 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     33807,        969]
+NotebookOptionsPosition[     27862,        855]
+NotebookOutlinePosition[     28338,        874]
+CellTagsIndexPosition[     28295,        871]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+In this notebook we will learn how to deal with matrices in Mathematica.\
+\>", "Subsection",
+ CellChangeTimes->{{3.871735974622653*^9, 3.8717359797454114`*^9}, {
+  3.8717361006978493`*^9, 
+  3.8717361111932473`*^9}},ExpressionUUID->"27710530-24d7-4cf2-8c21-\
+7a67a8e29ccb"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"myMatrix", " ", "=", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1.0", ",", " ", "2.0", ",", " ", "3.0"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"4.0", ",", " ", "5.0", ",", " ", "6.0"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"7.0", ",", " ", "8.0", ",", " ", "9.0"}], "}"}]}], 
+   "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{"myOtherMatrix", " ", "=", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"5.0", ",", "1.0", ",", 
+      RowBox[{"-", "2.0"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"0.0", ",", "6.0", ",", 
+      RowBox[{"-", "2.0"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"\[ImaginaryI]", ",", "\[ExponentialE]", ",", "\[Pi]"}], "}"}]}],
+    "}"}]}]}], "Input",
+ CellChangeTimes->{{3.871736113974609*^9, 3.8717361626358213`*^9}, {
+  3.8717363334204116`*^9, 3.871736349308279*^9}},
+ CellLabel->
+  "In[106]:=",ExpressionUUID->"4768a578-2b2a-4324-a8a1-ee9009eb028d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"1.`", ",", "2.`", ",", "3.`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"4.`", ",", "5.`", ",", "6.`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"7.`", ",", "8.`", ",", "9.`"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.871736166082681*^9, 3.8717363497279177`*^9, 
+  3.871784208137689*^9, 3.8723121028246746`*^9, 3.948529332882328*^9},
+ CellLabel->
+  "Out[106]=",ExpressionUUID->"50ba557e-9032-4f50-8cce-4352e89032a1"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"5.`", ",", "1.`", ",", 
+     RowBox[{"-", "2.`"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0.`", ",", "6.`", ",", 
+     RowBox[{"-", "2.`"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[ImaginaryI]", ",", "\[ExponentialE]", ",", "\[Pi]"}], "}"}]}], 
+  "}"}]], "Output",
+ CellChangeTimes->{3.871736166082681*^9, 3.8717363497279177`*^9, 
+  3.871784208137689*^9, 3.8723121028246746`*^9, 3.948529332883059*^9},
+ CellLabel->
+  "Out[107]=",ExpressionUUID->"641abe22-e5c3-49a4-932c-719c1f23ee45"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+As seen above, a matrix is just a table of tables (as may be familiar from \
+other coding languages). We can force a more conventional form for print outs:\
+\>", "Subsection",
+ CellChangeTimes->{{3.8717361727770596`*^9, 3.8717362126409836`*^9}, {
+  3.8723119931358767`*^9, 
+  3.872312008808632*^9}},ExpressionUUID->"b203fd20-27b8-425d-99c1-\
+1033f6e4d526"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"myMatrix", "//", "MatrixForm"}], "\[IndentingNewLine]", 
+ RowBox[{"myOtherMatrix", "//", "MatrixForm"}]}], "Input",
+ CellChangeTimes->{{3.8717362144225807`*^9, 3.871736217731527*^9}, {
+  3.8717363754645557`*^9, 3.871736378632147*^9}},
+ CellLabel->
+  "In[108]:=",ExpressionUUID->"a6d17492-3f1e-49e9-a02f-9279fce91a95"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"1.`", "2.`", "3.`"},
+     {"4.`", "5.`", "6.`"},
+     {"7.`", "8.`", "9.`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.8717362184963446`*^9, 3.871736378862607*^9, 
+  3.8717842081650524`*^9, 3.872312102971475*^9, 3.9485294140484324`*^9},
+ CellLabel->
+  "Out[108]//MatrixForm=",ExpressionUUID->"25f64ad0-efb9-460f-8d5b-\
+5babfe9ea97c"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"5.`", "1.`", 
+      RowBox[{"-", "2.`"}]},
+     {"0.`", "6.`", 
+      RowBox[{"-", "2.`"}]},
+     {"\[ImaginaryI]", "\[ExponentialE]", "\[Pi]"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.8717362184963446`*^9, 3.871736378862607*^9, 
+  3.8717842081650524`*^9, 3.872312102971475*^9, 3.948529414049354*^9},
+ CellLabel->
+  "Out[109]//MatrixForm=",ExpressionUUID->"01830645-d29e-4d0c-8449-\
+d8dacefc9198"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Simple arithmetic works...", "Subsection",
+ CellChangeTimes->{{3.8717363916043625`*^9, 
+  3.8717363977246923`*^9}},ExpressionUUID->"45b9ddf0-8f6f-4690-974f-\
+441f940afc16"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"2", "*", "myMatrix"}], " ", "//", 
+  "MatrixForm"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"myMatrix", "+", "myOtherMatrix"}], "//", 
+  "MatrixForm"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.8717362244644594`*^9, 3.871736385409158*^9}},
+ CellLabel->
+  "In[110]:=",ExpressionUUID->"74dc8dae-0843-4f5d-97a4-64852c0a512e"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"2.`", "4.`", "6.`"},
+     {"8.`", "10.`", "12.`"},
+     {"14.`", "16.`", "18.`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{
+  3.8717362449586024`*^9, 3.871736313031268*^9, {3.871736354610972*^9, 
+   3.8717363858630295`*^9}, 3.871784208197363*^9, 3.8723121030564165`*^9, 
+   3.948529458790185*^9},
+ CellLabel->
+  "Out[110]//MatrixForm=",ExpressionUUID->"5ccac594-82b0-4612-a186-\
+92a473edcd93"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"6.`", "3.`", "1.`"},
+     {"4.`", "11.`", "4.`"},
+     {
+      RowBox[{"7.`", "\[VeryThinSpace]", "+", 
+       RowBox[{"1.`", " ", "\[ImaginaryI]"}]}], "10.718281828459045`", 
+      "12.141592653589793`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{
+  3.8717362449586024`*^9, 3.871736313031268*^9, {3.871736354610972*^9, 
+   3.8717363858630295`*^9}, 3.871784208197363*^9, 3.8723121030564165`*^9, 
+   3.9485294587910967`*^9},
+ CellLabel->
+  "Out[111]//MatrixForm=",ExpressionUUID->"1a521c1c-fa8e-4ebe-a6fa-\
+142ffbf88577"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+But the multiplication can be misleading. The simple * operator performs \
+elementwise product\
+\>", "Subsection",
+ CellChangeTimes->{{3.871736402302517*^9, 
+  3.871736435760582*^9}},ExpressionUUID->"4bafa835-d596-4e1c-8576-\
+b32afc4cf354"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"myMatrix", "*", "myOtherMatrix"}], "//", "MatrixForm"}]], "Input",
+ CellLabel->
+  "In[112]:=",ExpressionUUID->"a8797b88-8814-41ed-9923-62a01736823a"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"5.`", "2.`", 
+      RowBox[{"-", "6.`"}]},
+     {"0.`", "30.`", 
+      RowBox[{"-", "12.`"}]},
+     {
+      RowBox[{"0.`", "\[VeryThinSpace]", "+", 
+       RowBox[{"7.`", " ", "\[ImaginaryI]"}]}], "21.74625462767236`", 
+      "28.274333882308138`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.8717364192444706`*^9, 3.8717842082149353`*^9, 
+  3.8723121031232195`*^9, 3.948529481221757*^9},
+ CellLabel->
+  "Out[112]//MatrixForm=",ExpressionUUID->"71f10c23-bf6d-4c57-bae0-\
+a39c0b20dc19"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+The dot product as we know it is defined with Dot[a, b] or a simple a.b .\
+\>", "Subsection",
+ CellChangeTimes->{{3.871736465911783*^9, 
+  3.8717365142528186`*^9}},ExpressionUUID->"e7baf49a-1237-443e-87e3-\
+0db4c149fe67"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"myMatrix", ".", "myOtherMatrix"}], "//", "MatrixForm"}]], "Input",
+ CellChangeTimes->{{3.8717364402548046`*^9, 3.8717364571653805`*^9}},
+ CellLabel->
+  "In[113]:=",ExpressionUUID->"f45ad483-09d8-493a-a1bf-9ec22d68c884"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      RowBox[{"5.`", "\[VeryThinSpace]", "+", 
+       RowBox[{"3.`", " ", "\[ImaginaryI]"}]}], 
+      RowBox[{"21.154845485377137`", "\[VeryThinSpace]", "+", 
+       RowBox[{"0.`", " ", "\[ImaginaryI]"}]}], 
+      RowBox[{"3.4247779607693793`", "\[VeryThinSpace]", "+", 
+       RowBox[{"0.`", " ", "\[ImaginaryI]"}]}]},
+     {
+      RowBox[{"20.`", "\[VeryThinSpace]", "+", 
+       RowBox[{"6.`", " ", "\[ImaginaryI]"}]}], 
+      RowBox[{"50.309690970754275`", "\[VeryThinSpace]", "+", 
+       RowBox[{"0.`", " ", "\[ImaginaryI]"}]}], 
+      RowBox[{"0.8495559215387587`", "\[VeryThinSpace]", "+", 
+       RowBox[{"0.`", " ", "\[ImaginaryI]"}]}]},
+     {
+      RowBox[{"35.`", "\[VeryThinSpace]", "+", 
+       RowBox[{"9.`", " ", "\[ImaginaryI]"}]}], 
+      RowBox[{"79.46453645613141`", "\[VeryThinSpace]", "+", 
+       RowBox[{"0.`", " ", "\[ImaginaryI]"}]}], 
+      RowBox[{
+       RowBox[{"-", "1.725666117691862`"}], "+", 
+       RowBox[{"0.`", " ", "\[ImaginaryI]"}]}]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.8717364583090315`*^9, 3.8717842082315283`*^9, 
+  3.8723121031922865`*^9, 3.94852983304326*^9},
+ CellLabel->
+  "Out[113]//MatrixForm=",ExpressionUUID->"14513c2a-ff77-4ab0-93db-\
+3e1460463e59"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Let\[CloseCurlyQuote]s make a neat example. First \
+let\[CloseCurlyQuote]s visualise a vector", "Subsection",
+ CellChangeTimes->{{3.8717365229240437`*^9, 
+  3.8717365432560062`*^9}},ExpressionUUID->"f0bf2ed7-b539-40a0-954b-\
+7e8b7d1ca22f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"ex", "=", 
+  RowBox[{"{", 
+   RowBox[{"1", ",", "0"}], "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{"ey", "=", 
+  RowBox[{"{", 
+   RowBox[{"0", ",", "1"}], "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{"myVector", " ", "=", " ", 
+  RowBox[{"{", 
+   RowBox[{"2", ",", 
+    RowBox[{"-", "4"}]}], "}"}]}]}], "Input",
+ CellChangeTimes->{{3.871737495334479*^9, 3.8717375288821115`*^9}, {
+  3.8717376045902042`*^9, 3.8717376066966705`*^9}, {3.8717376409322815`*^9, 
+  3.871737658347213*^9}, {3.8717376994530315`*^9, 3.8717377129021673`*^9}, {
+  3.94852983739353*^9, 3.9485298493322163`*^9}, {3.948529982088252*^9, 
+  3.9485299821419783`*^9}, {3.948530018557823*^9, 3.948530020577251*^9}, {
+  3.948530312570981*^9, 3.948530314047737*^9}},
+ CellLabel->
+  "In[136]:=",ExpressionUUID->"bfb80e3c-7104-4fcc-8b76-1e2497001c0c"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"1", ",", "0"}], "}"}]], "Output",
+ CellChangeTimes->{{3.948529841544324*^9, 3.9485298496871853`*^9}, 
+   3.948529983619124*^9, 3.948530021389292*^9, 3.948530314714776*^9},
+ CellLabel->
+  "Out[136]=",ExpressionUUID->"4751c844-a17b-4e9b-98a5-04b1961abeea"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", "1"}], "}"}]], "Output",
+ CellChangeTimes->{{3.948529841544324*^9, 3.9485298496871853`*^9}, 
+   3.948529983619124*^9, 3.948530021389292*^9, 3.948530314715578*^9},
+ CellLabel->
+  "Out[137]=",ExpressionUUID->"38d4a0d0-2f3f-4b69-9e03-9731d8bbd0c4"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"2", ",", 
+   RowBox[{"-", "4"}]}], "}"}]], "Output",
+ CellChangeTimes->{{3.948529841544324*^9, 3.9485298496871853`*^9}, 
+   3.948529983619124*^9, 3.948530021389292*^9, 3.948530314716217*^9},
+ CellLabel->
+  "Out[138]=",ExpressionUUID->"a22ade5c-c3c6-4060-bd22-aeb83e51099d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Graphics", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"Arrow", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0", ",", "0"}], "}"}], ",", "myVector"}], "}"}], "]"}], 
+    "}"}], ",", 
+   RowBox[{"Axes", "->", "True"}], ",", 
+   RowBox[{"GridLines", "->", "Automatic"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.8717374905965633`*^9, 3.871737490598526*^9}, {
+  3.8717375989634047`*^9, 3.8717376152493525`*^9}, {3.871737678719822*^9, 
+  3.871737755465632*^9}},
+ CellLabel->
+  "In[139]:=",ExpressionUUID->"175a5aac-3840-4a89-8761-5d74baf0f4eb"],
+
+Cell[BoxData[
+ GraphicsBox[ArrowBox[{{0, 0}, {2, -4}}],
+  Axes->True,
+  GridLines->Automatic]], "Output",
+ CellChangeTimes->{
+  3.8717376183835754`*^9, {3.871737671073496*^9, 3.871737689194846*^9}, {
+   3.8717377378465047`*^9, 3.87173775644839*^9}, 3.8717842082520237`*^9, 
+   3.87231210325207*^9, 3.9485298549834557`*^9, 3.9485299858786077`*^9, 
+   3.948530023526484*^9, 3.948530316774199*^9},
+ CellLabel->
+  "Out[139]=",ExpressionUUID->"8264849f-ca4f-4f7a-932e-c17b39f3a17f"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Let\[CloseCurlyQuote]s write a matrix that swaps x and y", "Subsection",
+ CellChangeTimes->{{3.8717377701403637`*^9, 3.871737783065221*^9}, {
+   3.871737822705685*^9, 3.8717378293833933`*^9}, 
+   3.876900375378874*^9},ExpressionUUID->"7be7ea52-c17f-45f6-8360-\
+b8faddce5736"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"swapMatrix", " ", "=", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"0", ",", "1"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"1", ",", "0"}], "}"}]}], "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{"swapMatrix", "//", "MatrixForm"}]}], "Input",
+ CellChangeTimes->{{3.871737785843787*^9, 3.87173781477326*^9}, 
+   3.948529997307555*^9},
+ CellLabel->
+  "In[128]:=",ExpressionUUID->"5843fd96-a8ae-4fe3-be10-d7b916cd3787"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"0", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "0"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.8717378152849646`*^9, 3.871784208272519*^9, 
+  3.872312103299536*^9, 3.9485299977172203`*^9},
+ CellLabel->
+  "Out[128]=",ExpressionUUID->"5ef96d35-b04c-4aa2-9993-928e0810b24f"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"0", "1"},
+     {"1", "0"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.8717378152849646`*^9, 3.871784208272519*^9, 
+  3.872312103299536*^9, 3.948529997718491*^9},
+ CellLabel->
+  "Out[129]//MatrixForm=",ExpressionUUID->"e361f913-9067-455a-b65a-\
+f55117afe6da"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Graphics", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Arrow", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0"}], "}"}], ",", "myVector"}], "}"}], "]"}], ",",
+      "Red", ",", 
+     RowBox[{"Arrow", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0"}], "}"}], ",", 
+        RowBox[{"swapMatrix", ".", "myVector"}]}], "}"}], "]"}]}], "}"}], ",", 
+   RowBox[{"Axes", "->", "True"}], ",", 
+   RowBox[{"GridLines", "->", "Automatic"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.871737847018035*^9, 3.8717378587212763`*^9}},
+ CellLabel->
+  "In[140]:=",ExpressionUUID->"f26609a3-9dba-4c78-aa19-ea7fb328c832"],
+
+Cell[BoxData[
+ GraphicsBox[{ArrowBox[{{0, 0}, {2, -4}}], 
+   {RGBColor[1, 0, 0], ArrowBox[{{0, 0}, {-4, 2}}]}},
+  Axes->True,
+  GridLines->Automatic]], "Output",
+ CellChangeTimes->{{3.8717378538187904`*^9, 3.8717378591830845`*^9}, 
+   3.871784208289111*^9, 3.872312103358331*^9, {3.948530003062232*^9, 
+   3.9485300278480177`*^9}, 3.948530319513741*^9},
+ CellLabel->
+  "Out[140]=",ExpressionUUID->"8761c2dc-ed08-40eb-86bf-48676966d1c5"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Now it is your turn. Use the built in functions to find the Eigenvectors and \
+Eigenvalues of the matrix below\
+\>", "Subsection",
+ CellChangeTimes->{{3.8717378739586554`*^9, 
+  3.871737912203293*^9}},ExpressionUUID->"683410cb-f966-429f-b9bc-\
+a27829191c6a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"myNewMatrix", "=", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"2.0", ",", " ", 
+      RowBox[{"-", "1.0"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"-", "1.0"}], ",", " ", "3.0"}], "}"}]}], 
+   "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{"myNewMatrix", "//", "MatrixForm"}]}], "Input",
+ CellChangeTimes->{{3.8717379147615404`*^9, 3.871737946835867*^9}, {
+   3.871738025021968*^9, 3.8717380251559277`*^9}, {3.8717837703559785`*^9, 
+   3.8717837707963867`*^9}, 3.948530340930182*^9},
+ CellLabel->
+  "In[143]:=",ExpressionUUID->"157d1e87-80c6-4816-b634-c7523f2b135e"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"2.`", ",", 
+     RowBox[{"-", "1.`"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "1.`"}], ",", "3.`"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.8717379472378726`*^9, 3.8717380256617756`*^9, 3.871783771615797*^9, 
+   3.871784208309608*^9, 3.8723121034396834`*^9, {3.948530341874983*^9, 
+   3.948530344503282*^9}},
+ CellLabel->
+  "Out[143]=",ExpressionUUID->"2f043fe6-d496-4a62-833c-52427b24b02a"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"2.`", 
+      RowBox[{"-", "1.`"}]},
+     {
+      RowBox[{"-", "1.`"}], "3.`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{
+  3.8717379472378726`*^9, 3.8717380256617756`*^9, 3.871783771615797*^9, 
+   3.871784208309608*^9, 3.8723121034396834`*^9, {3.948530341874983*^9, 
+   3.948530344504632*^9}},
+ CellLabel->
+  "Out[144]//MatrixForm=",ExpressionUUID->"ef1d4901-5430-450c-8786-\
+9b0f088a9dbc"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"unitVecs", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1.0", ",", "0.0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0.0", ",", " ", "1.0"}], "}"}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"myNewMatrix", ".", "unitVecs"}], "*", "eigenVals"}], ")"}], 
+    ".", "eigenVecs"}], " ", "==", "0"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"eigenVecs", "=", 
+  RowBox[{"Eigenvectors", "[", "myNewMatrix", "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"eigenVals", "=", 
+  RowBox[{"Eigenvalues", "[", "myNewMatrix", "]"}]}]}], "Input",
+ CellChangeTimes->{{3.871737950237849*^9, 3.8717379780222025`*^9}, {
+  3.871738052405001*^9, 3.8717380563906975`*^9}, {3.871738116661459*^9, 
+  3.871738144578105*^9}, {3.8769011672160482`*^9, 3.876901176756375*^9}, {
+  3.948530567216877*^9, 3.948530741612109*^9}, {3.948530969856267*^9, 
+  3.948531012080274*^9}, {3.948531144171174*^9, 3.948531153252364*^9}},
+ CellLabel->
+  "In[151]:=",ExpressionUUID->"1be19805-e0e5-4313-a383-2534825358e9"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "0.5257311121191335`"}], ",", "0.8506508083520399`"}], 
+    "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "0.8506508083520399`"}], ",", 
+     RowBox[{"-", "0.5257311121191335`"}]}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.948530744600135*^9, 3.9485310125765123`*^9, 
+  3.948531154166095*^9},
+ CellLabel->
+  "Out[153]=",ExpressionUUID->"83c948a8-e758-4be8-9bc7-9e64ca0d4e50"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"3.618033988749895`", ",", "1.381966011250105`"}], "}"}]], "Output",
+ CellChangeTimes->{3.948530744600135*^9, 3.9485310125765123`*^9, 
+  3.948531154167334*^9},
+ CellLabel->
+  "Out[154]=",ExpressionUUID->"f9e2b8d9-ae1f-46fe-8eeb-2628739f06a3"]
+}, Open  ]]
+}, Open  ]],
+
+Cell["\<\
+Now plot those eigenvectors. Apply the matrix to the eigenvectors and see the \
+eigenvalues make sense
+\
+\>", "Subsection",
+ CellChangeTimes->{{3.871738041420989*^9, 3.871738078366329*^9}, 
+   3.876901193012314*^9},ExpressionUUID->"517bd62f-94bd-462b-bbdb-\
+7715802255dc"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Now let\[CloseCurlyQuote]s take an arbitrary vector and express it as a sum \
+of eigenvectors\
+\>", "Subsection",
+ CellChangeTimes->{{3.8717837959367065`*^9, 
+  3.8717838216928043`*^9}},ExpressionUUID->"288fc006-80d6-4e35-aed2-\
+6f67b3a031a3"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"myNewVector", " ", "=", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"-", "1.0"}], ",", " ", "2.0"}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.871783824796748*^9, 3.8717838935100455`*^9}, 
+   3.948531174298092*^9},
+ CellLabel->
+  "In[155]:=",ExpressionUUID->"c5d617f3-1d54-4926-845c-792bc3c3a498"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"-", "1.`"}], ",", "2.`"}], "}"}]], "Output",
+ CellChangeTimes->{3.948531174804249*^9},
+ CellLabel->
+  "Out[155]=",ExpressionUUID->"8c5d5780-5dd3-4424-9950-13da94e973f4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Graphics", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Arrow", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0"}], "}"}], ",", "myNewVector"}], "}"}], "]"}], 
+     ",", "Red", ",", 
+     RowBox[{"Arrow", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0"}], "}"}], ",", 
+        RowBox[{"swapMatrix", ".", "myNewVector"}]}], "}"}], "]"}]}], "}"}], 
+   ",", 
+   RowBox[{"Axes", "->", "True"}], ",", 
+   RowBox[{"GridLines", "->", "Automatic"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.8717839119206176`*^9, 3.871783913538297*^9}},
+ CellLabel->
+  "In[156]:=",ExpressionUUID->"c90475a1-77d1-4f7e-8ad2-218281005d3c"],
+
+Cell[BoxData[
+ GraphicsBox[{ArrowBox[{{0, 0}, {-1., 2.}}], 
+   {RGBColor[1, 0, 0], ArrowBox[{{0, 0}, {2., -1.}}]}},
+  Axes->True,
+  GridLines->Automatic]], "Output",
+ CellChangeTimes->{3.871783914349249*^9, 3.871784208401377*^9, 
+  3.9485311777849493`*^9},
+ CellLabel->
+  "Out[156]=",ExpressionUUID->"40114597-79e3-420c-b8e8-40de39701059"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+We see that this vector changes direction under this matrix multiplication, \
+and so is definitely not an eigenvector itself\
+\>", "Subsection",
+ CellChangeTimes->{{3.8717839292099514`*^9, 
+  3.8717839606555433`*^9}},ExpressionUUID->"20b2f45d-77b0-4e16-a86b-\
+63e818d249b9"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"coeffs", "=", 
+  RowBox[{"Solve", "[", 
+   RowBox[{"myNewVector", "==", 
+    RowBox[{
+     RowBox[{"a", "*", 
+      RowBox[{"eigenVecs", "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], "+", 
+     RowBox[{"b", "*", 
+      RowBox[{"eigenVecs", "[", 
+       RowBox[{"[", "2", "]"}], "]"}]}]}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"myNewVector", "//", "MatrixForm"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"a", "*", 
+     RowBox[{"eigenVecs", "[", 
+      RowBox[{"[", "1", "]"}], "]"}]}], "+", 
+    RowBox[{"b", "*", 
+     RowBox[{"eigenVecs", "[", 
+      RowBox[{"[", "2", "]"}], "]"}]}]}], "/.", "coeffs"}], "//", 
+  "MatrixForm"}]}], "Input",
+ CellChangeTimes->{{3.87178396254356*^9, 3.871784045628928*^9}},
+ CellLabel->
+  "In[157]:=",ExpressionUUID->"f342713d-ebcf-4b4d-9cfe-8ab0a981c373"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"a", "\[Rule]", "2.227032728823214`"}], ",", 
+    RowBox[{"b", "\[Rule]", 
+     RowBox[{"-", "0.20081141588622725`"}]}]}], "}"}], "}"}]], "Output",
+ CellChangeTimes->{3.8717839887068167`*^9, 3.871784046121814*^9, 
+  3.871784208428705*^9, 3.948536633336162*^9},
+ CellLabel->
+  "Out[157]=",ExpressionUUID->"1e80e2e2-e91d-4ebb-a9d2-8a0d11240527"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", 
+   TagBox[GridBox[{
+      {
+       RowBox[{"-", "1.`"}]},
+      {"2.`"}
+     },
+     GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+     GridBoxSpacings->{"Columns" -> {
+         Offset[0.27999999999999997`], {
+          Offset[0.5599999999999999]}, 
+         Offset[0.27999999999999997`]}, "Rows" -> {
+         Offset[0.2], {
+          Offset[0.4]}, 
+         Offset[0.2]}}],
+    Column], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.8717839887068167`*^9, 3.871784046121814*^9, 
+  3.871784208428705*^9, 3.9485366333376713`*^9},
+ CellLabel->
+  "Out[158]//MatrixForm=",ExpressionUUID->"acb854dc-af69-4191-b65b-\
+b9916fc7e635"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      RowBox[{"-", "1.0000000000000002`"}], "2.0000000000000004`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.8717839887068167`*^9, 3.871784046121814*^9, 
+  3.871784208428705*^9, 3.948536633338634*^9},
+ CellLabel->
+  "Out[159]//MatrixForm=",ExpressionUUID->"04553d6c-15d7-4bde-b1e1-\
+cbc1202cec6e"]
+}, Open  ]]
+}, Open  ]],
+
+Cell["\<\
+The important realisation here is that by understanding the decomposition of \
+any vector into eigenvectors, we can understand the effect of the matrix on \
+it. Stated another way, eigenvalues and eigenvectors contain all necessary \
+information about the matrix. Try finding the result of matrix on vector \
+above by using its eigen decomposition\
+\>", "Subsection",
+ CellChangeTimes->{{3.871784067426957*^9, 3.8717841217506075`*^9}, {
+  3.8769005380315037`*^9, 
+  3.8769005720517015`*^9}},ExpressionUUID->"1c145308-200e-427b-a0c2-\
+bf32be344c60"]
+},
+WindowSize->{Full, Full},
+WindowMargins->{{0, Automatic}, {0, Automatic}},
+PrintingCopies->1,
+PrintingPageRange->{1, Automatic},
+Magnification:>2. Inherited,
+FrontEndVersion->"14.1 for Mac OS X ARM (64-bit) (July 16, 2024)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"b34fd764-0b67-412f-9d8f-a9a0a0d6e44c"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 283, 6, 158, "Subsection",ExpressionUUID->"27710530-24d7-4cf2-8c21-7a67a8e29ccb"],
+Cell[CellGroupData[{
+Cell[888, 32, 964, 26, 99, "Input",ExpressionUUID->"4768a578-2b2a-4324-a8a1-ee9009eb028d"],
+Cell[1855, 60, 498, 12, 66, "Output",ExpressionUUID->"50ba557e-9032-4f50-8cce-4352e89032a1"],
+Cell[2356, 74, 567, 15, 66, "Output",ExpressionUUID->"641abe22-e5c3-49a4-932c-719c1f23ee45"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2972, 95, 366, 7, 210, "Subsection",ExpressionUUID->"b203fd20-27b8-425d-99c1-1033f6e4d526"],
+Cell[CellGroupData[{
+Cell[3363, 106, 342, 6, 99, "Input",ExpressionUUID->"a6d17492-3f1e-49e9-a02f-9279fce91a95"],
+Cell[3708, 114, 768, 21, 154, "Output",ExpressionUUID->"25f64ad0-efb9-460f-8d5b-5babfe9ea97c"],
+Cell[4479, 137, 834, 23, 154, "Output",ExpressionUUID->"01830645-d29e-4d0c-8449-d8dacefc9198"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5362, 166, 178, 3, 106, "Subsection",ExpressionUUID->"45b9ddf0-8f6f-4690-974f-441f940afc16"],
+Cell[CellGroupData[{
+Cell[5565, 173, 378, 9, 140, "Input",ExpressionUUID->"74dc8dae-0843-4f5d-97a4-64852c0a512e"],
+Cell[5946, 184, 827, 23, 154, "Output",ExpressionUUID->"5ccac594-82b0-4612-a186-92a473edcd93"],
+Cell[6776, 209, 953, 26, 154, "Output",ExpressionUUID->"1a521c1c-fa8e-4ebe-a6fa-142ffbf88577"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7778, 241, 250, 6, 158, "Subsection",ExpressionUUID->"4bafa835-d596-4e1c-8576-b32afc4cf354"],
+Cell[CellGroupData[{
+Cell[8053, 251, 184, 4, 58, "Input",ExpressionUUID->"a8797b88-8814-41ed-9923-62a01736823a"],
+Cell[8240, 257, 919, 26, 154, "Output",ExpressionUUID->"71f10c23-bf6d-4c57-bae0-a39c0b20dc19"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9208, 289, 231, 5, 158, "Subsection",ExpressionUUID->"e7baf49a-1237-443e-87e3-0db4c149fe67"],
+Cell[CellGroupData[{
+Cell[9464, 298, 254, 5, 58, "Input",ExpressionUUID->"f45ad483-09d8-493a-a1bf-9ec22d68c884"],
+Cell[9721, 305, 1645, 40, 154, "Output",ExpressionUUID->"14513c2a-ff77-4ab0-93db-3e1460463e59"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11415, 351, 245, 4, 106, "Subsection",ExpressionUUID->"f0bf2ed7-b539-40a0-954b-7e8b7d1ca22f"],
+Cell[CellGroupData[{
+Cell[11685, 359, 832, 18, 140, "Input",ExpressionUUID->"bfb80e3c-7104-4fcc-8b76-1e2497001c0c"],
+Cell[12520, 379, 294, 6, 66, "Output",ExpressionUUID->"4751c844-a17b-4e9b-98a5-04b1961abeea"],
+Cell[12817, 387, 294, 6, 66, "Output",ExpressionUUID->"38d4a0d0-2f3f-4b69-9e03-9731d8bbd0c4"],
+Cell[13114, 395, 313, 7, 66, "Output",ExpressionUUID->"a22ade5c-c3c6-4060-bd22-aeb83e51099d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13464, 407, 599, 16, 99, "Input",ExpressionUUID->"175a5aac-3840-4a89-8761-5d74baf0f4eb"],
+Cell[14066, 425, 477, 10, 898, "Output",ExpressionUUID->"8264849f-ca4f-4f7a-932e-c17b39f3a17f"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14592, 441, 281, 4, 106, "Subsection",ExpressionUUID->"7be7ea52-c17f-45f6-8360-b8faddce5736"],
+Cell[CellGroupData[{
+Cell[14898, 449, 462, 12, 99, "Input",ExpressionUUID->"5843fd96-a8ae-4fe3-be10-d7b916cd3787"],
+Cell[15363, 463, 369, 10, 66, "Output",ExpressionUUID->"5ef96d35-b04c-4aa2-9993-928e0810b24f"],
+Cell[15735, 475, 692, 20, 119, "Output",ExpressionUUID->"e361f913-9067-455a-b65a-f55117afe6da"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16464, 500, 734, 21, 140, "Input",ExpressionUUID->"f26609a3-9dba-4c78-aa19-ea7fb328c832"],
+Cell[17201, 523, 436, 9, 752, "Output",ExpressionUUID->"8761c2dc-ed08-40eb-86bf-48676966d1c5"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17686, 538, 268, 6, 158, "Subsection",ExpressionUUID->"683410cb-f966-429f-b9bc-a27829191c6a"],
+Cell[CellGroupData[{
+Cell[17979, 548, 625, 16, 99, "Input",ExpressionUUID->"157d1e87-80c6-4816-b634-c7523f2b135e"],
+Cell[18607, 566, 497, 14, 66, "Output",ExpressionUUID->"2f043fe6-d496-4a62-833c-52427b24b02a"],
+Cell[19107, 582, 824, 24, 119, "Output",ExpressionUUID->"ef1d4901-5430-450c-8786-9b0f088a9dbc"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19968, 611, 1127, 27, 181, "Input",ExpressionUUID->"1be19805-e0e5-4313-a383-2534825358e9"],
+Cell[21098, 640, 485, 14, 66, "Output",ExpressionUUID->"83c948a8-e758-4be8-9bc7-9e64ca0d4e50"],
+Cell[21586, 656, 281, 6, 66, "Output",ExpressionUUID->"f9e2b8d9-ae1f-46fe-8eeb-2628739f06a3"]
+}, Open  ]]
+}, Open  ]],
+Cell[21894, 666, 282, 7, 210, "Subsection",ExpressionUUID->"517bd62f-94bd-462b-bbdb-7715802255dc"],
+Cell[CellGroupData[{
+Cell[22201, 677, 253, 6, 122, "Subsection",ExpressionUUID->"288fc006-80d6-4e35-aed2-6f67b3a031a3"],
+Cell[CellGroupData[{
+Cell[22479, 687, 322, 8, 58, "Input",ExpressionUUID->"c5d617f3-1d54-4926-845c-792bc3c3a498"],
+Cell[22804, 697, 221, 6, 66, "Output",ExpressionUUID->"8c5d5780-5dd3-4424-9950-13da94e973f4"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[23062, 708, 744, 22, 140, "Input",ExpressionUUID->"c90475a1-77d1-4f7e-8ad2-218281005d3c"],
+Cell[23809, 732, 339, 8, 747, "Output",ExpressionUUID->"40114597-79e3-420c-b8e8-40de39701059"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[24197, 746, 284, 6, 158, "Subsection",ExpressionUUID->"20b2f45d-77b0-4e16-a86b-63e818d249b9"],
+Cell[CellGroupData[{
+Cell[24506, 756, 852, 24, 140, "Input",ExpressionUUID->"f342713d-ebcf-4b4d-9cfe-8ab0a981c373"],
+Cell[25361, 782, 412, 10, 66, "Output",ExpressionUUID->"1e80e2e2-e91d-4ebb-a9d2-8a0d11240527"],
+Cell[25776, 794, 761, 23, 119, "Output",ExpressionUUID->"acb854dc-af69-4191-b65b-b9916fc7e635"],
+Cell[26540, 819, 733, 20, 94, "Output",ExpressionUUID->"04553d6c-15d7-4bde-b1e1-cbc1202cec6e"]
+}, Open  ]]
+}, Open  ]],
+Cell[27300, 843, 558, 10, 367, "Subsection",ExpressionUUID->"1c145308-200e-427b-a0c2-bf32be344c60"]
+}
+]
+*)
+
